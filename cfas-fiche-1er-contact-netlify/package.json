@@ -1,0 +1,9 @@
+{
+  "name": "cfas-fiche-1er-contact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fiche 1er contact CFAS Auvergne avec stockage partage Netlify Blobs",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

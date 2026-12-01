@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFAS Auvergne — Fiche 1er contact</title>
+<style>
+:root{--pink:#b9348b;--blue:#2d2e83;--grey:#777;--line:#d6d6dc;--bg:#f4f4f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Arial,sans-serif;color:#252535}
+header{background:#fff;border-bottom:4px solid var(--pink);padding:18px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:27px;font-weight:800;color:#111;letter-spacing:-1.5px}.logo small{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-align:center}
+header h1{font-size:24px;color:var(--blue);font-weight:500;margin:0}
+main{max-width:1100px;margin:26px auto;padding:0 18px}.intro{margin:0 0 16px;color:#555}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px #2020440a}
+h2{font-size:17px;background:var(--blue);color:#fff;margin:-20px -20px 18px;padding:10px 16px;border-radius:9px 9px 0 0}
+h3{font-size:16px;color:var(--blue);margin:18px 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.field{grid-column:span 6;min-width:0}.field.full{grid-column:1/-1}.field.third{grid-column:span 4}.field.quarter{grid-column:span 3}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 5px;color:#404052}
+input,select,textarea{width:100%;padding:10px;border:1px solid #c9c9d2;border-radius:6px;background:#fff;font:inherit;color:#252535}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9348b55;border-color:var(--pink)}
+textarea{min-height:130px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:9px 18px;padding:5px 0}.choices label{font-weight:400;display:flex;align-items:center;gap:6px;margin:0}.choices input{width:auto;accent-color:var(--pink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}.btn{border:0;border-radius:7px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}.btn.secondary{background:#ececf3;color:var(--blue)}.btn.export{background:var(--pink)}.btn.danger{background:#9e3030}.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.6;cursor:not-allowed}
+.filter-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f8f8fb;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.filter-box label{margin:0;white-space:nowrap}
+.filter-box select{width:auto;min-width:190px;padding:8px 10px}
+.notice{font-size:13px;color:#2e4a3e;background:#eaf7f0;border:1px solid #b8dfc9;padding:12px 14px;border-radius:8px;margin:16px 0}
+.records{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#eeeef4;color:var(--blue)}td button{margin-right:5px;padding:6px 8px;border:0;border-radius:5px;cursor:pointer}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}header h1{font-size:21px}.field,.field.third,.field.quarter{grid-column:1/-1}.panel{padding:15px}h2{margin:-15px -15px 15px}}
+@media print{body{background:#fff}header{border:0}main{margin:0;max-width:none}.actions,.notice,#saved-section,footer{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="logo">cfas<small>Auvergne</small></div><h1>FICHE 1er CONTACT</h1></header>
+<main>
+<p class="intro">Saisissez les informations recueillies lors du premier contact, puis enregistrez la fiche.</p>
+<div class="notice"><strong>Base partagée CFAS :</strong> les fiches enregistrées ici sont centralisées en ligne et accessibles à tous les collaborateurs disposant du lien. Exportez les données uniquement vers un espace sécurisé autorisé par le CFAS.</div>
+<form id="contact-form">
+<input type="hidden" id="recordId">
+<section class="panel">
+<h2>Informations de suivi</h2>
+<div class="grid">
+<div class="field"><label for="antenne">Antenne</label><input id="antenne"></div>
+<div class="field"><label for="collaborateur">Collaborateur</label><input id="collaborateur"></div>
+<div class="field"><label for="dateContact">Date</label><input id="dateContact" type="date"></div>
+<div class="field"><label for="duree">Durée</label><input id="duree" placeholder="Ex. 45 min"></div>
+</div></section>
+<section class="panel"><h2>Le candidat</h2><div class="grid">
+<div class="field"><label for="nom">Nom</label><input id="nom"></div><div class="field"><label for="prenoms">Prénom(s)</label><input id="prenoms"></div>
+<div class="field third"><label for="naissance">Né(e) le</label><input id="naissance" type="date"></div><div class="field third"><label for="lieuNaissance">À</label><input id="lieuNaissance"></div>
+<div class="field third"><label>Nationalité</label><div class="choices"><label><input type="radio" name="nationalite" value="FR / UE"> FR / UE</label><label><input type="radio" name="nationalite" value="Hors UE"> hors UE</label></div></div>
+<div class="field"><label for="secu">N° sécu</label><input id="secu" autocomplete="off"></div>
+<div class="field"><label>Titre de séjour</label><div class="choices"><label><input type="radio" name="titreSejour" value="Oui"> OUI</label><label><input type="radio" name="titreSejour" value="Non"> NON</label><label><input type="radio" name="titreSejour" value="En cours"> EN COURS</label></div></div>
+<div class="field full"><label for="adresse">Adresse</label><input id="adresse"></div>
+<div class="field"><label for="telephone">Tél.</label><input id="telephone" type="tel"></div><div class="field"><label for="mail">Mail</label><input id="mail" type="email"></div>
+<div class="field full"><label>Statut</label><div class="choices">
+<label><input type="checkbox" name="statut" value="Scolaire"> Scolaire</label><label><input type="checkbox" name="statut" value="Stagiaire Formation Professionnelle"> Stagiaire Formation Professionnelle</label><label><input type="checkbox" name="statut" value="Demandeur d’emploi"> Demandeur d’emploi</label><label><input type="checkbox" name="statut" value="Apprenti(e)"> Apprenti(e)</label><label><input type="checkbox" name="statut" value="Autre"> Autre</label></div></div>
+<div class="field full"><label for="statutAutre">Autre statut, précisez</label><input id="statutAutre"></div>
+</div>
+<h3>Représentant légal (le cas échéant)</h3><div class="grid">
+<div class="field"><label for="repNom">Nom</label><input id="repNom"></div><div class="field"><label for="repPrenoms">Prénom(s)</label><input id="repPrenoms"></div>
+<div class="field"><label>Tutelle</label><div class="choices"><label><input type="radio" name="tutelle" value="Oui"> OUI</label><label><input type="radio" name="tutelle" value="Non"> NON</label></div></div>
+<div class="field"><label for="repTelephone">Tél.</label><input id="repTelephone" type="tel"></div><div class="field"><label for="repMail">Mail</label><input id="repMail" type="email"></div>
+<div class="field full"><label for="repAdresse">Adresse (si différente)</label><input id="repAdresse"></div></div>
+<h3>Autre contact</h3><div class="grid">
+<div class="field"><label for="autreNom">Nom</label><input id="autreNom"></div><div class="field"><label for="autrePrenoms">Prénom(s)</label><input id="autrePrenoms"></div>
+<div class="field"><label for="relation">Relation</label><input id="relation"></div><div class="field"><label for="autreTelephone">Tél.</label><input id="autreTelephone" type="tel"></div><div class="field"><label for="autreMail">Mail</label><input id="autreMail" type="email"></div></div>
+</section>
+<section class="panel"><h2>Origine du contact</h2><div class="grid">
+<div class="field full"><div class="choices"><label><input type="radio" name="origine" value="Spontané"> Spontané</label><label><input type="radio" name="origine" value="Orientation / Prescription"> Orientation / Prescription</label></div></div>
+<div class="field full"><label>Prescripteur (le cas échéant)</label><div class="choices">
+<label><input type="checkbox" name="prescripteur" value="Cap Emploi"> Cap Emploi</label><label><input type="checkbox" name="prescripteur" value="France Travail"> France Travail</label><label><input type="checkbox" name="prescripteur" value="ML"> ML</label><label><input type="checkbox" name="prescripteur" value="ESMS"> ESMS</label><label><input type="checkbox" name="prescripteur" value="Éducation Nationale"> Éducation Nationale</label><label><input type="checkbox" name="prescripteur" value="CFA / OFA"> CFA / OFA</label><label><input type="checkbox" name="prescripteur" value="Autre"> Autre</label></div></div>
+<div class="field"><label for="prescripteurAutre">Autre prescripteur, précisez</label><input id="prescripteurAutre"></div><div class="field"><label for="structure">Structure</label><input id="structure"></div>
+<div class="field"><label for="nomContact">Nom du contact</label><input id="nomContact"></div><div class="field"><label for="prescTelephone">Tél.</label><input id="prescTelephone" type="tel"></div><div class="field"><label for="prescMail">Mail</label><input id="prescMail" type="email"></div>
+</div></section>
+<section class="panel"><h2>Handicap</h2><div class="grid">
+<div class="field full"><label>Reconnaissance / situation</label><div class="choices"><label><input type="checkbox" name="reconnaissance" value="RQTH"> RQTH</label><label><input type="checkbox" name="reconnaissance" value="RQTH en cours"> RQTH en cours</label><label><input type="checkbox" name="reconnaissance" value="CDAPH Jeune"> CDAPH Jeune</label><label><input type="checkbox" name="reconnaissance" value="Autre"> Autre</label></div></div>
+<div class="field full"><label for="reconnaissanceAutre">Autre, précisez</label><input id="reconnaissanceAutre"></div>
+<div class="field full"><label>Nature</label><div class="choices">
+<label><input type="checkbox" name="nature" value="Mental"> mental</label><label><input type="checkbox" name="nature" value="Psychique"> psychique</label><label><input type="checkbox" name="nature" value="Auditif"> auditif</label><label><input type="checkbox" name="nature" value="Visuel"> visuel</label><label><input type="checkbox" name="nature" value="Moteur"> moteur</label><label><input type="checkbox" name="nature" value="Multi handicap"> multi handicap</label><label><input type="checkbox" name="nature" value="Troubles cognitifs"> troubles cognitifs</label><label><input type="checkbox" name="nature" value="Maladie invalidante"> maladie invalidante</label><label><input type="checkbox" name="nature" value="Pas de handicap"> pas de handicap</label></div></div>
+</div></section>
+<section class="panel"><h2>Le projet</h2><label for="projet">Éléments recueillis sur le projet du candidat</label><textarea id="projet"></textarea></section>
+<section class="panel"><h2>Orientation à l’issue du RDV d’accueil</h2><div class="grid">
+<div class="field"><h3>En interne</h3><div class="choices" style="display:grid">
+<label><input type="checkbox" name="orientationInterne" value="Recherche d’un CA CFAS"> Recherche d’un CA CFAS</label><label><input type="checkbox" name="orientationInterne" value="Signature d’un CA CFAS"> Signature d’un CA CFAS</label><label><input type="checkbox" name="orientationInterne" value="DIAVA"> DIAVA</label><label><input type="checkbox" name="orientationInterne" value="Recherche d’un emploi"> Recherche d’un emploi</label></div></div>
+<div class="field"><h3>En externe</h3><div class="choices" style="display:grid">
+<label><input type="checkbox" name="orientationExterne" value="Maintien dans le dispositif antérieur"> Maintien dans le dispositif antérieur</label><label><input type="checkbox" name="orientationExterne" value="Orientation vers un autre CFA / OF"> Orientation vers un autre CFA / OF</label><label><input type="checkbox" name="orientationExterne" value="Orientation milieu protégé / entreprise adaptée"> Orientation milieu protégé / entreprise adaptée</label><label><input type="checkbox" name="orientationExterne" value="Orientation vers un organisme partenaire (SPE …)"> Orientation vers un organisme partenaire (SPE …)</label></div><label for="organisme">Nom de l’organisme</label><input id="organisme"></div>
+</div></section>
+<div class="actions"><button class="btn" id="saveBtn" type="submit">Enregistrer la fiche</button><button class="btn secondary" type="button" id="resetBtn">Nouvelle fiche / Effacer</button><button class="btn secondary" type="button" onclick="window.print()">Imprimer</button></div>
+</form>
+<section class="panel" id="saved-section"><h2>Fiches enregistrées (base partagée)</h2><p id="count">Chargement des fiches...</p>
+<div class="actions">
+<div class="filter-box">
+<label for="antenneFilter">Antenne :</label>
+<select id="antenneFilter"><option value="__ALL__">Toutes les antennes</option></select>
+<button class="btn secondary" id="filterAntenneBtn" type="button">Filtrer par antenne</button>
+</div>
+<button class="btn secondary" id="refreshBtn" type="button">Actualiser</button>
+<button class="btn export" id="exportBtn" type="button">Exporter toutes les fiches en Excel (.xlsx)</button>
+<button class="btn export" id="exportSignedBtn" type="button" style="background:var(--blue)">Exporter les apprentis ayant signé un contrat (.xlsx)</button>
+</div>
+<div class="records"><table><thead><tr><th>Date</th><th>Candidat</th><th>Antenne</th><th>Collaborateur</th><th>Actions</th></tr></thead><tbody id="recordsBody"></tbody></table></div></section>
+</main><footer>CFAS Auvergne — Fiche 1er contact</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const API_URL='/api/fiches';
+const PWD_KEY='cfas_app_password_v1';
+const form=document.getElementById('contact-form');
+const $=id=>document.getElementById(id);
+let activeAntenneFilter='__ALL__';
+let cachedRows=[];
+
+function values(){
+ const data={};
+ form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{if(el.id&&el.id!=='recordId')data[el.id]=el.value});
+ form.querySelectorAll('input[type=radio]:checked').forEach(el=>data[el.name]=el.value);
+ [...new Set([...form.querySelectorAll('input[type=checkbox]')].map(el=>el.name))].forEach(name=>data[name]=[...form.querySelectorAll(`input[type=checkbox][name="${name}"]:checked`)].map(el=>el.value).join(' ; '));
+ data.updatedAt=new Date().toISOString();return data;
+}
+
+async function apiRequest(options={}){
+ const headers={'Content-Type':'application/json',...(options.headers||{})};
+ const savedPwd=sessionStorage.getItem(PWD_KEY);
+ if(savedPwd)headers['x-app-password']=savedPwd;
+ let res=await fetch(options.url||API_URL,{...options,headers});
+ if(res.status===401){
+  const pwd=prompt('Cette base CFAS est protégée. Entrez le mot de passe d’accès :');
+  if(pwd===null)throw new Error('Accès annulé.');
+  sessionStorage.setItem(PWD_KEY,pwd);
+  headers['x-app-password']=pwd;
+  res=await fetch(options.url||API_URL,{...options,headers});
+ }
+ const payload=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(payload.error||'Erreur réseau ('+res.status+')');
+ return payload;
+}
+
+async function syncFromServer(){
+ $('count').textContent='Chargement des fiches partagées...';
+ try{
+  const data=await apiRequest({method:'GET'});
+  cachedRows=Array.isArray(data.rows)?data.rows:[];
+  render();
+ }catch(err){
+  $('count').textContent='Impossible de charger les fiches : '+err.message;
+ }
+}
+
+function clearForm(){form.reset();$('recordId').value='';}
+function fill(data){clearForm();Object.entries(data).forEach(([key,val])=>{
+ const el=$(key);if(el){el.value=val;return}
+ const radio=form.querySelector(`input[type=radio][name="${key}"][value="${CSS.escape(val)}"]`);if(radio)radio.checked=true;
+ if(form.querySelector(`input[type=checkbox][name="${key}"]`)){String(val).split(' ; ').filter(Boolean).forEach(v=>{const c=[...form.querySelectorAll(`input[type=checkbox][name="${key}"]`)].find(x=>x.value===v);if(c)c.checked=true})}
+ });}
+
+function updateAntenneOptions(rows){
+ const select=$('antenneFilter');
+ const currentVal=select.value||activeAntenneFilter;
+ const antennes=[...new Set(rows.map(r=>(r.antenne||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+ const hasEmpty=rows.some(r=>!(r.antenne||'').trim());
+ select.innerHTML='<option value="__ALL__">Toutes les antennes</option>';
+ antennes.forEach(a=>{const opt=document.createElement('option');opt.value=a;opt.textContent=a;select.appendChild(opt)});
+ if(hasEmpty){const opt=document.createElement('option');opt.value='__EMPTY__';opt.textContent='(Sans antenne)';select.appendChild(opt)}
+ if([...select.options].some(o=>o.value===currentVal)){select.value=currentVal}else{select.value='__ALL__';activeAntenneFilter='__ALL__'}
+}
+
+function getFilteredRows(rows){
+ if(activeAntenneFilter==='__ALL__')return rows;
+ if(activeAntenneFilter==='__EMPTY__')return rows.filter(r=>!(r.antenne||'').trim());
+ return rows.filter(r=>(r.antenne||'').trim()===activeAntenneFilter);
+}
+
+function render(){
+ const rows=cachedRows;
+ updateAntenneOptions(rows);
+ const filtered=getFilteredRows(rows);
+ if(activeAntenneFilter==='__ALL__'){
+  $('count').textContent=rows.length+' fiche(s) enregistrée(s) dans la base partagée.';
+ }else{
+  const label=activeAntenneFilter==='__EMPTY__'?'(Sans antenne)':activeAntenneFilter;
+  $('count').textContent=filtered.length+' fiche(s) affichée(s) pour l’antenne « '+label+' » (sur '+rows.length+' au total).';
+ }
+ $('recordsBody').innerHTML='';
+ filtered.forEach(r=>{
+  const tr=document.createElement('tr');
+  const td=(v)=>{const x=document.createElement('td');x.textContent=v||'—';return x};
+  tr.append(td(r.dateContact),td([r.prenoms,r.nom].filter(Boolean).join(' ')),td(r.antenne),td(r.collaborateur));
+  const a=td('');
+  [['Modifier',()=>{
+   fill(r);
+   $('recordId').value=r.id;
+   window.scrollTo({top:0,behavior:'smooth'});
+  }],['Supprimer',async()=>{
+   if(!confirm('Supprimer définitivement cette fiche pour toute l’équipe ?'))return;
+   try{
+    const res=await apiRequest({url:API_URL+'?id='+encodeURIComponent(r.id),method:'DELETE'});
+    cachedRows=res.rows||[];
+    render();
+   }catch(err){alert('Erreur lors de la suppression : '+err.message)}
+  }]].forEach(([label,fn])=>{
+   const b=document.createElement('button');
+   b.textContent=label;
+   b.onclick=fn;
+   if(label==='Supprimer')b.style.color='#9e3030';
+   a.appendChild(b);
+  });
+  tr.append(a);
+  $('recordsBody').append(tr);
+ });
+}
+
+$('filterAntenneBtn').onclick=()=>{activeAntenneFilter=$('antenneFilter').value;render()};
+$('antenneFilter').onchange=()=>{activeAntenneFilter=$('antenneFilter').value;render()};
+$('refreshBtn').onclick=()=>syncFromServer();
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const saveBtn=$('saveBtn');
+ saveBtn.disabled=true;
+ saveBtn.textContent='Enregistrement...';
+ try{
+  const id=$('recordId').value;
+  const d=values();
+  const res=id
+   ? await apiRequest({method:'PUT',body:JSON.stringify({...d,id})})
+   : await apiRequest({method:'POST',body:JSON.stringify(d)});
+  cachedRows=res.rows||[];
+  render();
+  clearForm();
+  alert('Fiche enregistrée et partagée avec l’équipe.');
+ }catch(err){
+  alert('Erreur lors de l’enregistrement : '+err.message);
+ }finally{
+  saveBtn.disabled=false;
+  saveBtn.textContent='Enregistrer la fiche';
+ }
+});
+
+$('resetBtn').onclick=()=>{if(confirm('Effacer le formulaire en cours ?'))clearForm()};
+
+function exportRowsToExcel(rows, filename, sheetName){
+ if(typeof XLSX==='undefined'){alert('La bibliothèque Excel n’a pas pu être chargée. Vérifiez votre connexion internet.');return}
+ const headers={dateContact:'Date du contact',antenne:'Antenne',collaborateur:'Collaborateur',duree:'Durée',nom:'Nom',prenoms:'Prénom(s)',naissance:'Date de naissance',lieuNaissance:'Lieu de naissance',nationalite:'Nationalité',secu:'N° sécurité sociale',titreSejour:'Titre de séjour',adresse:'Adresse',telephone:'Téléphone',mail:'Mail',statut:'Statut',statutAutre:'Autre statut',repNom:'Représentant légal - nom',repPrenoms:'Représentant légal - prénoms',tutelle:'Tutelle',repTelephone:'Représentant légal - téléphone',repMail:'Représentant légal - mail',repAdresse:'Représentant légal - adresse',autreNom:'Autre contact - nom',autrePrenoms:'Autre contact - prénoms',relation:'Relation',autreTelephone:'Autre contact - téléphone',autreMail:'Autre contact - mail',origine:'Origine du contact',prescripteur:'Prescripteur',prescripteurAutre:'Autre prescripteur',structure:'Structure',nomContact:'Nom du contact',prescTelephone:'Téléphone prescripteur',prescMail:'Mail prescripteur',reconnaissance:'Reconnaissance / situation',reconnaissanceAutre:'Autre reconnaissance',nature:'Nature du handicap',projet:'Projet',orientationInterne:'Orientation interne',orientationExterne:'Orientation externe',organisme:'Nom de l’organisme',updatedAt:'Dernière modification'};
+ const data=rows.map(r=>{const o={};Object.entries(headers).forEach(([k,v])=>o[v]=r[k]||'');return o});
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),sheetName);XLSX.writeFile(wb,filename);
+}
+
+$('exportBtn').onclick=()=>{if(!cachedRows.length){alert('Aucune fiche à exporter.');return}exportRowsToExcel(cachedRows,'CFAS_fiches_1er_contact.xlsx','Fiches 1er contact')};
+$('exportSignedBtn').onclick=()=>{
+ const rows=cachedRows.filter(r=>String(r.orientationInterne||'').split(' ; ').includes('Signature d’un CA CFAS'));
+ if(!rows.length){alert('Aucun apprenti ayant signé un contrat (Signature d’un CA CFAS) n’a été trouvé.');return}
+ exportRowsToExcel(rows,'CFAS_apprentis_contrat_signe.xlsx','Contrats signés');
+};
+
+syncFromServer();
+</script>
+</body></html>
